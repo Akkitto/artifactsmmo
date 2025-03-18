@@ -1,0 +1,101 @@
+# Artifacts MMO Gameplay
+
+## Getting Started
+```nu
+cp env.nu.tpl env.nu
+```
+
+Then, fill the required information inside `env.nu`.
+
+## Project Structure
+* `init.nu` -> run, each time, after adding a module to the project.
+* `init-char.nu` -> create a new character.
+* `info-char.nu` -> retrieve info about a specific character.
+* `info-monster.nu` -> retrieve info about a specific monster.
+* `info-map.nu` -> retrieve info about a specific map tile.
+* `charloop-*.nu` -> runnable Nu scripts, representing gameplay loops for each character.
+* `mod.nu` -> wrapper for all modules, to be imported by runnable Nu scripts.
+* `mod/` -> contains all modules, wrapped by `mod.nu`.
+* `mod/*.nu` -> common modules.
+* `mod/env/` -> contains exported environment variables.
+* `mod/char/` -> contains modules for managing a character.
+* `mod/poi/` -> contains modules for points of interest on the game's map.
+* `mod/loop/` -> contains modules for base gameplay loops, like fighting, gathering & crafting.
+
+### How to add a new Gameplay Loop for a character
+
+1. Open `mod/env/map.nu`.
+2. Add a location entry, regarding map coordinates of where to find something.
+3. For example, adding Spruce Tree map tile location, means adding the following line to the exported environment variables.
+    ```nu
+    $env.ARTMMO_TREE_SPRUCE = { x: 2 y: 6 }
+    ```
+4. Open `mod.nu`.
+5. Add the following code snippet.
+    ```nu
+    # Gather spruce tree.
+    export def "gather tree spruce" [
+      name: string  # Name of the existing character.
+    ] {
+      gather $name $env.ARTMMO_TREE_SPRUCE.x $env.ARTMMO_TREE_SPRUCE.y
+    }
+    ```
+6. Add a file named `charloop-gather-tree-spruce.nu`.
+7. Fill it with the following content.
+    ```nu
+    #!/usr/bin/env nu
+
+    use mod.nu *
+
+    gather tree spruce $env.ARTMMO_CHAR_NAME_3
+    ```
+8. Execute `./init.nu`.
+9. Done. Now run `charloop-gather-tree-spruce.nu`. That's it.
+10. Your character is now constantly gathering spruce tree logs, until the inventory is full. Then, it deposits all inventory content into the bank. Rinse and repeat.
+
+## In-Game Tasks
+| Status | Category                  | Level | Item          | Skill          |
+|--------|---------------------------|-------|---------------|----------------|
+| ✔     | Monster Hunting           | Lv. 1  | Chicken       | Level          |
+| ✔     | Resource Gathering        | Lv. 1  | Copper Rocks  | Mining         |
+| ✔     | Resource Gathering        | Lv. 1  | Ash Tree      | Woodcutting    |
+| ✔     | Resource Gathering        | Lv. 12 | Spruce Tree   | Woodcutting    |
+|        | Resource Gathering        | Lv. 1  | Sunflower     | Alchemy        |
+|        | Resource Gathering        | Lv. 1  | Gudgeon Fish  | Fishing        |
+|        | Workshop Cooking          | Lv. 1  | ?             | Cooking        |
+|        | Workshop Jewelrycrafting  | Lv. 1  | ?             | Jewelrycrafting|
+|        | Workshop Gearcrafting     | Lv. 1  | ?             | Gearcrafting   |
+|        | Workshop Weaponcrafting   | Lv. 1  | ?             | Weaponcrafting |
+
+
+## TODO
+- [x] Add Bank Management
+- [x] Add Licence
+- [x] 4th Character crafting more than just Copper
+- [ ] Move project to dedicated Git repository
+- [ ] 5th Character Alchemist gathering Sunflowers & Fishing
+- [ ] Add HTTP Base Module
+- [ ] Dynamically pull game's available resources, weapons, gears, jewelry, etc. and write into SQLite3 database, to minimise HTTP API requests.
+- [ ] Swap characters through loops, to efficiently maximise character level leverage.
+- [ ] Terraform Character Creation
+- [ ] Terraform Equipment Change
+- [ ] Terraform Craft Weapon
+- [ ] Terraform Craft Gear
+- [ ] Terraform Craft Jewelry
+
+## Licence
+
+Copyright © 2025  Daniel Braniewski
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
