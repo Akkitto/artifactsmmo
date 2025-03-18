@@ -126,6 +126,8 @@ def retrieve_flat [
   let bank_items_record = ($bank_items | transpose -i -r -d)
 
   $items | each { |item| # record<code: string quantity: int>
+    print "1. $item"
+    print $item
     let name = $"ARTMMO_($item.code | str upcase)"
     if ($name in $env) {
       {
@@ -151,11 +153,16 @@ def retrieve_flat [
     #   ]
     # }
   } | filter { |item| # record<item: record quantity: int>
+    print "2. $item"
+    print $item
     # Filter "target to be crafted items", based on, whether
     # all their dependencies are featured in the bank, in the first place.
     $item.item.dependencies | each { || get code } | all { |dependency| $dependency in ($bank_items | each { || get code }) }
   } | filter { |item| # record<item: record quantity: int>
     # Filter "target to be crafted items", that are not sufficiently available in the bank, already.
+    print "3. $item"
+    print $item
+    print "3. $item.quantity"
     print $item.quantity
     match $item.quantity {
       -100 => { true }
@@ -165,11 +172,15 @@ def retrieve_flat [
     }
   } | each { |item| # record<item: record quantity: int>
     # Get maximum quantity of items to be produced
+    print "4. $item"
     print $item
+    print "4. $item.item"
     print $item.item
+    print "4. $item.quantity"
+    print $item.quantity
     {
       item: $item.item
-      quantity: (if ($item.item.code in ($bank_items_record | columns)) {
+      quantity: (if ($item.quantity > 0 and ($item.item.code in ($bank_items_record | columns))) {
         ($item.quantity - ($bank_items_record | get $item.item.code))
       } else { $item.quantity })
     }
@@ -196,6 +207,12 @@ def retrieve_flat [
   } | each { |item| # record<item: record quantity: int>
     # Provide original "target to be crafted items" + maximum craftable quantity of each item,
     # based on available dependencies' quantities.
+    print "5. $item"
+    print $item
+    print "5. $item.item"
+    print $item.item
+    print "5. $item.quantity"
+    print $item.quantity
     {
       item: $item.item
       quantity_max: $item.quantity
@@ -213,7 +230,14 @@ def retrieve_flat [
     # at maximum depends on "crafting resource dependency items", where
     # each single dependency quantity may not exceed 100, i.e.
     # the maximum amount, a character's inventory may hold of a specific item.
+    print "6. $item"
+    print $item
+    print "6. $item.item"
+    print $item.item
+    print "6. $item.quantity_max"
+    print $item.quantity_max
     let quantity_max = $item.quantity_max # TODO: Implement maximum to be produced amount, independent of bank amount.
+    let quantity_producable = $item.quantity_producable
     {
       item: $item.item
       quantity_max: $quantity_max
@@ -241,16 +265,30 @@ def retrieve_flat [
           # take more than 100 of a single dependency in an inventory slot.
           $item.quantity_producable
         }
-      } | append $quantity_max | math min)
+      } | do {
+        if ($quantity_max > 0) {
+          $in | append $quantity_max
+        } else {
+          $in
+        }
+      } | math min)
     }
   } | each { |item| # Withdraw only as much "crafting resource dependency items", as are needed for the current crafting task.
+    print "7. $item"
+    print $item
+    print "7. $item.item"
+    print $item.item
+    print "7. $item.quantity_max"
+    print $item.quantity_max
+    print "7. $item.quantity_producable"
+    print $item.quantity_producable
     $item.item.dependencies | each { |dependency|
       # Minimum desired item dependency quantity, contained in bank.
       # Means, if you have several dependencies, like 5 iron and 3 feather for iron_boots and
       # your bank features 500 iron but only 3 feather, then
       # you only need to retrieve 3 feather and 5 iron, as all the extra iron is redundant, since
       # we can only craft a single iron_boots product with 3 feather.
-      let bank_item_quantity_desired = ($dependency.quantity * $item.quantity_producable)
+      let bank_item_quantity_desired: int = ($dependency.quantity * $item.quantity_producable)
       let payload = {
         code: $dependency.code
         quantity: $bank_item_quantity_desired
@@ -543,6 +581,10 @@ export def action_retrieve_on_empty [
   } | do {
     let items_craftable = $in
     let item_codes_retrieved = ($items_to_craft  | each { || get code })
+    print "$items_craftable"
+    print $items_craftable
+    print "$item_codes_retrieved"
+    print $item_codes_retrieved
     $items_craftable | append (
       $items
       | each { |item| $item.code }
