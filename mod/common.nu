@@ -125,31 +125,16 @@ def retrieve_flat [
   let bank_items = (bank list $token)
   let bank_items_record = ($bank_items | transpose -i -r -d)
 
-  $items | each { |item| # record<code: string quantity: int>
-    let name = $"ARTMMO_($item.code | str upcase)"
-    if ($name in $env) {
-      {
-        item: ($env | get $name)
-        quantity: $item.quantity
-      }
+  $items
+  | filter { |item| # record<code: string quantity: int>
+    # Filter manually indexed items.
+    $"ARTMMO_($item.code | str upcase)" in $env
+  } | each { |item| # record<code: string quantity: int>
+    # Expand manually indexed item details.
+    {
+      item: ($env | get $"ARTMMO_($item.code | str upcase)")
+      quantity: $item.quantity
     }
-    # TODO: Test, what happens, if env is not found.
-    # Example Result
-    # $env.ARTMMO_GEAR_IRON_BOOTS = {
-    #   code: "iron_boots"
-    #   dependencies: [
-    #     {
-    #       code: $env.ARTMMO_RESOURCE_METAL_IRON.code
-    #       quantity: 5
-    #       resource: $env.ARTMMO_RESOURCE_METAL_IRON
-    #     }
-    #     {
-    #       code: $env.ARTMMO_RESOURCE_DROP_FEATHER.code
-    #       quantity: 3
-    #       resource: $env.ARTMMO_RESOURCE_DROP_FEATHER
-    #     }
-    #   ]
-    # }
   } | filter { |item| # record<item: record quantity: int>
     # Filter "target to be crafted items", based on, whether
     # all their dependencies are featured in the bank, in the first place.
