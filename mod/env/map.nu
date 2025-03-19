@@ -3,6 +3,7 @@
 export-env {
   $env.ARTMMO_BANK = { x: 4 y: 1 }
   $env.ARTMMO_WORKSHOP_MINING = { x: 1 y: 5 }
+  $env.ARTMMO_WORKSHOP_WOODCUTTING = { x: -2 y: -3 }
   $env.ARTMMO_MONSTER_CHICKEN = { x: 0 y: 1 }
   $env.ARTMMO_ROCK_COPPER = { x: 2 y: 0 }
   $env.ARTMMO_ROCK_IRON = { x: 1 y: 7 }

@@ -33,4 +33,18 @@ export-env {
       }
     ]
   }
+  $env.ARTMMO_RESOURCE_WOOD_LOG_ASH = {
+    code: "ash_wood"
+    dependencies: null
+  }
+  $env.ARTMMO_RESOURCE_WOOD_ASH = {
+    code: "ash_plank"
+    dependencies: [
+      {
+        code: $env.ARTMMO_RESOURCE_WOOD_LOG_ASH.code
+        quantity: 10
+        resource: $env.ARTMMO_RESOURCE_WOOD_LOG_ASH
+      }
+    ]
+  }
 }

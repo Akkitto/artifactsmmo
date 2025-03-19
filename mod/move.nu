@@ -53,3 +53,11 @@ export def "workshop mining" [
 ] {
   wait $token $name $env.ARTMMO_WORKSHOP_MINING.x $env.ARTMMO_WORKSHOP_MINING.y
 }
+
+# Move your character to the bank.
+export def "workshop woodcutting" [
+  token: string # API Authentication Token
+  name: string  # Name of character to be moved.
+] {
+  wait $token $name $env.ARTMMO_WORKSHOP_WOODCUTTING.x $env.ARTMMO_WORKSHOP_WOODCUTTING.y
+}

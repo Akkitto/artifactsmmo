@@ -27,6 +27,6 @@ export def craft [
     # print ($items_new)
     try { move wait $token $name $x $y } catch { |err| print $"Failed to move. Skip. Reason: ($err.msg)"; continue } # TODO: Properly handle DNS name resolution hiccups.
     print "Proceeding to craft..."
-    print (common action_retrieve_on_empty $token $name $items)
+    print (common action_retrieve_on_empty $token $name $items $x $y)
   }
 }

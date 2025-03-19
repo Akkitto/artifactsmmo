@@ -466,6 +466,8 @@ export def action_retrieve_on_empty [
   token: string                    # API Authentication Token
   char_name: string                # Name of the existing character
   items: list<record<code: string quantity: int>> # Items to craft and the amount of those items, that should be available in the bank.
+  x: int        # X coordinate on the map of workshop.
+  y: int        # Y coordinate on the map of workshop.
   action_name: string = "crafting" # Name of the action: crafting
 ]: any -> list<record<code: string, crafted: bool>> {
 
@@ -480,7 +482,7 @@ export def action_retrieve_on_empty [
     }
   }
 
-  move workshop mining $token $char_name
+  move wait $token $char_name $x $y
 
   $items_to_craft | each { |item_tbl|
     let item = ($item_tbl | into record)

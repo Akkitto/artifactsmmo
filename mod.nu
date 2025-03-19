@@ -183,3 +183,10 @@ export def "craft resource iron_boots" [
 ] {
   craft $name [ { code: "iron_boots" quantity: 1 } ] $env.ARTMMO_WORKSHOP_MINING.x $env.ARTMMO_WORKSHOP_MINING.y
 }
+
+# Craft ash planks.
+export def "craft resource ash_plank" [
+  name: string # Name of the existing character.
+] {
+  craft $name [ { code: "ash_plank" quantity: -100 } ] $env.ARTMMO_WORKSHOP_WOODCUTTING.x $env.ARTMMO_WORKSHOP_WOODCUTTING.y
+}
