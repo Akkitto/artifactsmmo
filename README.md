@@ -60,7 +60,7 @@ Then, fill the required information inside `env.nu`.
 | ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Copper Rocks | Mining          |
 | ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Ash Tree     | Woodcutting     |
 | ✔     | Resource Gathering       | Lv. 12     | Lv. 10     | Spruce Tree  | Woodcutting     |
-| ✔     | Resource Gathering       | Lv. ?      | Lv. 20     | Spruce Tree  | Woodcutting     |
+| ✔     | Resource Gathering       | Lv. 21     | Lv. 20     | Birch Tree   | Woodcutting     |
 | ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Sunflower    | Alchemy         |
 |        | Resource Gathering       | Lv. 1      | Lv. 1      | Gudgeon Fish | Fishing         |
 |        | Workshop Cooking         | Lv. 1      | Lv. 1      | ?            | Cooking         |

@@ -123,6 +123,13 @@ export def "gather tree spruce" [
   gather $name $env.ARTMMO_TREE_SPRUCE.x $env.ARTMMO_TREE_SPRUCE.y
 }
 
+# Gather birch tree.
+export def "gather tree birch" [
+  name: string  # Name of the existing character.
+] {
+  gather $name $env.ARTMMO_TREE_BIRCH.x $env.ARTMMO_TREE_BIRCH.y
+}
+
 # Gather sunflower field.
 export def "gather field sunflower" [
   name: string  # Name of the existing character.
