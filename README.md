@@ -54,26 +54,28 @@ Then, fill the required information inside `env.nu`.
 10. Your character is now constantly gathering spruce tree logs, until the inventory is full. Then, it deposits all inventory content into the bank. Rinse and repeat.
 
 ## In-Game Tasks
-| Status | Category                  | Level | Item          | Skill          |
-|--------|---------------------------|-------|---------------|----------------|
-| ✔     | Monster Hunting           | Lv. 1  | Chicken       | Level          |
-| ✔     | Resource Gathering        | Lv. 1  | Copper Rocks  | Mining         |
-| ✔     | Resource Gathering        | Lv. 1  | Ash Tree      | Woodcutting    |
-| ✔     | Resource Gathering        | Lv. 12 | Spruce Tree   | Woodcutting    |
-|        | Resource Gathering        | Lv. 1  | Sunflower     | Alchemy        |
-|        | Resource Gathering        | Lv. 1  | Gudgeon Fish  | Fishing        |
-|        | Workshop Cooking          | Lv. 1  | ?             | Cooking        |
-|        | Workshop Jewelrycrafting  | Lv. 1  | ?             | Jewelrycrafting|
-|        | Workshop Gearcrafting     | Lv. 1  | ?             | Gearcrafting   |
-|        | Workshop Weaponcrafting   | Lv. 1  | ?             | Weaponcrafting |
+| Status | Category                 | Char Level | Item Level | Item         | Skill           |
+|--------|--------------------------|------------|------------|--------------|-----------------|
+| ✔     | Monster Hunting          | Lv. 1      | Lv. 1      | Chicken      | Level           |
+| ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Copper Rocks | Mining          |
+| ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Ash Tree     | Woodcutting     |
+| ✔     | Resource Gathering       | Lv. 12     | Lv. 10     | Spruce Tree  | Woodcutting     |
+| ✔     | Resource Gathering       | Lv. ?      | Lv. 20     | Spruce Tree  | Woodcutting     |
+| ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Sunflower    | Alchemy         |
+|        | Resource Gathering       | Lv. 1      | Lv. 1      | Gudgeon Fish | Fishing         |
+|        | Workshop Cooking         | Lv. 1      | Lv. 1      | ?            | Cooking         |
+|        | Workshop Jewelrycrafting | Lv. 1      | Lv. 1      | ?            | Jewelrycrafting |
+|        | Workshop Gearcrafting    | Lv. 1      | Lv. 1      | ?            | Gearcrafting    |
+|        | Workshop Weaponcrafting  | Lv. 1      | Lv. 1      | ?            | Weaponcrafting  |
 
 
 ## TODO
 - [x] Add Bank Management
 - [x] Add Licence
 - [x] 4th Character crafting more than just Copper
+- [x] 5th Character Alchemist gathering Sunflowers & Fishing
+- [ ] When starting `charloop-*.nu` script, wait for possible cooldown of character, first.
 - [ ] Move project to dedicated Git repository
-- [ ] 5th Character Alchemist gathering Sunflowers & Fishing
 - [ ] Add HTTP Base Module
 - [ ] Dynamically pull game's available resources, weapons, gears, jewelry, etc. and write into SQLite3 database, to minimise HTTP API requests.
 - [ ] Swap characters through loops, to efficiently maximise character level leverage.
