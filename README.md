@@ -88,16 +88,22 @@ Generic `xp` is referring to character level, which is only gainable through suc
 - [x] Add Licence
 - [x] 4th Character crafting more than just Copper
 - [x] 5th Character Alchemist gathering Sunflowers & Fishing
+- [x] Move project to dedicated Git repository
 - [ ] When starting `charloop-*.nu` script, wait for possible cooldown of character, first.
-- [ ] Move project to dedicated Git repository
 - [ ] Add HTTP Base Module
-- [ ] Dynamically pull game's available resources, weapons, gears, jewelry, etc. and write into SQLite3 database, to minimise HTTP API requests.
-- [ ] Swap characters through loops, to efficiently maximise character level leverage.
+- [ ] Dynamically pull game's available resources, weapons, gears, jewelry, etc. on a schedule and write into SQLite3 database, to minimise HTTP API requests.
+- [ ] Rotate characters through charloops, to efficiently maximise character level leverage.
+- [ ] Automate Gear & Weapon Management
 - [ ] Terraform Character Creation
 - [ ] Terraform Equipment Change
 - [ ] Terraform Craft Weapon
 - [ ] Terraform Craft Gear
 - [ ] Terraform Craft Jewelry
+- [ ] Make project deployable through Ansible on target gameloop server.
+- [ ] Maximise gameflow transparency through logging and processing of game history, including trade histories.
+- [ ] Containerise everything; Docker, Docker Compose, etc.
+- [ ] Optimise HTTP REST API requests. Minimise cooldowns, find most efficient paths & use mostly local in-memory SQLite3 database, whenever possible.
+- [ ] Write a guide on how to set up the project, without prior knowledge of the technologies used in this project.
 
 ## Licence
 
