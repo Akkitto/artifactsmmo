@@ -68,6 +68,20 @@ Then, fill the required information inside `env.nu`.
 |        | Workshop Gearcrafting    | Lv. 1      | Lv. 1      | ?            | Gearcrafting    |
 |        | Workshop Weaponcrafting  | Lv. 1      | Lv. 1      | ?            | Weaponcrafting  |
 
+## Training Paths
+
+Basic targets of what to do, when getting started in the game.
+Generic `xp` is referring to character level, which is only gainable through successful combat resolution.
+
+| Skill(s)          | Step 1     | Step 2              | Step 3      | Step 4       | Step 5 |
+|-------------------|------------|---------------------|-------------|--------------|--------|
+| xp                | chicken    | yellow_slime        |             |              |        |
+| mining            | copper_ore | copper              | iron_ore    | iron         | coal   |
+| woodcutting       | ash_wood   | ash_plank           | spruce_wood | spruce_plank |        |
+| alchemy           | sunflower  | small_health_potion |             |              |        |
+| fishing & cooking | gudgeon    | cooked_gudgeon      |             |              |        |
+
+
 
 ## TODO
 - [x] Add Bank Management
