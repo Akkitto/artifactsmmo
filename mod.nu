@@ -184,6 +184,15 @@ export def "craft resource copper" [
   craft $name [ { code: "copper" quantity: -100 } ] $env.ARTMMO_WORKSHOP_MINING.x $env.ARTMMO_WORKSHOP_MINING.y
 }
 
+
+# Craft copper boots.
+export def "craft resource copper_boots" [
+  name: string # Name of the existing character.
+] {
+  craft $name [ { code: "copper_boots" quantity: 1 } ] $env.ARTMMO_WORKSHOP_MINING.x $env.ARTMMO_WORKSHOP_MINING.y
+}
+
+
 # Craft iron.
 export def "craft resource iron" [
   name: string # Name of the existing character.

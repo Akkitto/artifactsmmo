@@ -144,11 +144,14 @@ def retrieve_flat [
     match $item.quantity {
       -100 => { true }
       _ => {
-        ($bank_items_record | get $item.item.code) < $item.quantity
+        if ($item.item.code in ($bank_items_record | columns)) {
+          ($bank_items_record | get $item.item.code) < $item.quantity
+        } else { true }
       }
     }
   } | each { |item| # record<item: record quantity: int>
     # Get maximum quantity of items to be produced
+    # By now, we only have "target to be crafted items" in this stream, which definitely will be crafted.
     {
       item: $item.item
       quantity: (if ($item.quantity > 0 and ($item.item.code in ($bank_items_record | columns))) {
@@ -271,6 +274,7 @@ def retrieve_flat [
       {
         code: $item.item.code
         quantity: $item.quantity_producable
+        workshop: $item.item.workshop
       }
     }
   }
@@ -474,18 +478,17 @@ export def action_retrieve_on_empty [
   let items_to_craft: list<record<code: string, quantity: int>> = (reset_retrieval_flat $token $char_name $items)
 
   if ($items_to_craft | is-empty) {
-    return $items | each { |item|
+    return ($items_to_craft | each { |item|
       {
         code: $item.code
         crafted: false
       }
-    }
+    })
   }
-
-  move wait $token $char_name $x $y
 
   $items_to_craft | each { |item_tbl|
     let item = ($item_tbl | into record)
+    move wait $token $char_name $item.workshop.x $item.workshop.y
     let resp = try {(
       http post
           --content-type application/json
