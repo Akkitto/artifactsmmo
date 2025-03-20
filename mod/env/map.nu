@@ -11,4 +11,5 @@ export-env {
   $env.ARTMMO_TREE_SPRUCE = { x: 2 y: 6 }
   $env.ARTMMO_TREE_BIRCH = { x: -1 y: 6 }
   $env.ARTMMO_FIELD_SUNFLOWER = { x: 2 y: 2 }
+  $env.ARTMMO_FIGH_GUDGEON = { x: 4 y: 2 }
 }

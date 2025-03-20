@@ -137,6 +137,13 @@ export def "gather field sunflower" [
   gather $name $env.ARTMMO_FIELD_SUNFLOWER.x $env.ARTMMO_FIELD_SUNFLOWER.y
 }
 
+# Gather gudgeon fish.
+export def "gather fish gudgeon" [
+  name: string  # Name of the existing character.
+] {
+  gather $name $env.ARTMMO_FIGH_GUDGEON.x $env.ARTMMO_FIGH_GUDGEON.y
+}
+
 # Fight.
 export def "fight" [
   name: string  # Name of the existing character.
