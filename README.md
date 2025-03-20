@@ -62,10 +62,10 @@ Then, fill the required information inside `env.nu`.
 | ✔     | Resource Gathering       | Lv. 12     | Lv. 10     | Spruce Tree  | Woodcutting     |
 | ✔     | Resource Gathering       | Lv. 21     | Lv. 20     | Birch Tree   | Woodcutting     |
 | ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Sunflower    | Alchemy         |
-|        | Resource Gathering       | Lv. 1      | Lv. 1      | Gudgeon Fish | Fishing         |
+| ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Gudgeon Fish | Fishing         |
+| ✔     | Workshop Gearcrafting    | Lv. 1      | Lv. 1      | Copper Boots | Gearcrafting    |
 |        | Workshop Cooking         | Lv. 1      | Lv. 1      | ?            | Cooking         |
 |        | Workshop Jewelrycrafting | Lv. 1      | Lv. 1      | ?            | Jewelrycrafting |
-|        | Workshop Gearcrafting    | Lv. 1      | Lv. 1      | ?            | Gearcrafting    |
 |        | Workshop Weaponcrafting  | Lv. 1      | Lv. 1      | ?            | Weaponcrafting  |
 
 ## Training Paths
@@ -90,6 +90,7 @@ Generic `xp` is referring to character level, which is only gainable through suc
 - [x] 5th Character Alchemist gathering Sunflowers & Fishing
 - [x] Move project to dedicated Git repository
 - [ ] When starting `charloop-*.nu` script, wait for possible cooldown of character, first.
+- [ ] Add `charloop.nu` wrapper.
 - [ ] Add HTTP Base Module
 - [ ] Dynamically pull game's available resources, weapons, gears, jewelry, etc. on a schedule and write into SQLite3 database, to minimise HTTP API requests.
 - [ ] Rotate characters through charloops, to efficiently maximise character level leverage.
