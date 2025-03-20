@@ -54,19 +54,19 @@ Then, fill the required information inside `env.nu`.
 10. Your character is now constantly gathering spruce tree logs, until the inventory is full. Then, it deposits all inventory content into the bank. Rinse and repeat.
 
 ## In-Game Tasks
-| Status | Category                 | Char Level | Item Level | Item         | Skill           |
-|--------|--------------------------|------------|------------|--------------|-----------------|
-| ✔     | Monster Hunting          | Lv. 1      | Lv. 1      | Chicken      | Level           |
-| ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Copper Rocks | Mining          |
-| ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Ash Tree     | Woodcutting     |
-| ✔     | Resource Gathering       | Lv. 12     | Lv. 10     | Spruce Tree  | Woodcutting     |
-| ✔     | Resource Gathering       | Lv. 21     | Lv. 20     | Birch Tree   | Woodcutting     |
-| ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Sunflower    | Alchemy         |
-| ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Gudgeon Fish | Fishing         |
-| ✔     | Workshop Gearcrafting    | Lv. 1      | Lv. 1      | Copper Boots | Gearcrafting    |
-|        | Workshop Cooking         | Lv. 1      | Lv. 1      | ?            | Cooking         |
-|        | Workshop Jewelrycrafting | Lv. 1      | Lv. 1      | ?            | Jewelrycrafting |
-|        | Workshop Weaponcrafting  | Lv. 1      | Lv. 1      | ?            | Weaponcrafting  |
+| Status | Category                 | Char Level | Item Level | Item           | Skill           |
+|--------|--------------------------|------------|------------|----------------|-----------------|
+| ✔     | Monster Hunting          | Lv. 1      | Lv. 1      | Chicken        | Level           |
+| ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Copper Rocks   | Mining          |
+| ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Ash Tree       | Woodcutting     |
+| ✔     | Resource Gathering       | Lv. 12     | Lv. 10     | Spruce Tree    | Woodcutting     |
+| ✔     | Resource Gathering       | Lv. 21     | Lv. 20     | Birch Tree     | Woodcutting     |
+| ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Sunflower      | Alchemy         |
+| ✔     | Resource Gathering       | Lv. 1      | Lv. 1      | Gudgeon Fish   | Fishing         |
+| ✔     | Workshop Weaponcrafting  | Lv. 1      | Lv. 1      | Copper Dagger  | Weaponcrafting  |
+| ✔     | Workshop Gearcrafting    | Lv. 1      | Lv. 1      | Copper Boots   | Gearcrafting    |
+| ✔     | Workshop Jewelrycrafting | Lv. 1      | Lv. 1      | Copper Ring    | Jewelrycrafting |
+|        | Workshop Cooking         | Lv. 1      | Lv. 1      | Cooked Gudgeon | Cooking         |
 
 ## Training Paths
 
@@ -89,6 +89,7 @@ Generic `xp` is referring to character level, which is only gainable through suc
 - [x] 4th Character crafting more than just Copper
 - [x] 5th Character Alchemist gathering Sunflowers & Fishing
 - [x] Move project to dedicated Git repository
+- [ ] When withdrawing resources for crafting, make sure withdrawn amount does not stack with already existing content in inventory beyond inventory limit.
 - [ ] When starting `charloop-*.nu` script, wait for possible cooldown of character, first.
 - [ ] Add `charloop.nu` wrapper.
 - [ ] Add HTTP Base Module
@@ -104,6 +105,7 @@ Generic `xp` is referring to character level, which is only gainable through suc
 - [ ] Maximise gameflow transparency through logging and processing of game history, including trade histories.
 - [ ] Containerise everything; Docker, Docker Compose, etc.
 - [ ] Optimise HTTP REST API requests. Minimise cooldowns, find most efficient paths & use mostly local in-memory SQLite3 database, whenever possible.
+- [ ] Optimise time consumption in API call loops by minimising character movement.
 - [ ] Write a guide on how to set up the project, without prior knowledge of the technologies used in this project.
 
 ## Licence

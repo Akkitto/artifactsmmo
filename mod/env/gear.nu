@@ -3,6 +3,17 @@
 export-env {
   use resource.nu
   use map.nu
+  $env.ARTMMO_GEAR_COPPER_HELMET = {
+    code: "copper_helmet"
+    workshop: $env.ARTMMO_WORKSHOP_GEAR
+    dependencies: [
+      {
+        code: $env.ARTMMO_RESOURCE_METAL_COPPER.code
+        quantity: 6
+        resource: $env.ARTMMO_RESOURCE_METAL_COPPER
+      }
+    ]
+  }
   $env.ARTMMO_GEAR_COPPER_BOOTS = {
     code: "copper_boots"
     workshop: $env.ARTMMO_WORKSHOP_GEAR

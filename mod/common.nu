@@ -8,8 +8,22 @@ use move.nu
 use cooldown.nu
 use poi/bank.nu
 
+use char/char_get.nu
+
 export-env {
   use env/product.nu
+}
+
+# Check, whether any items are in character's inventory.
+def char_inventory_any [
+  token: string # API Authentication Token.
+  name: string  # Name of the existing character.
+]: nothing -> bool {
+  let resp_char = (char_get char $token $name)
+
+  $resp_char.body.data.inventory
+  | where quantity > 0
+  | is-not-empty
 }
 
 # Deposit items into bank.
@@ -237,6 +251,12 @@ def retrieve_flat [
     }
   } | each { |item| # Withdraw only as much "crafting resource dependency items", as are needed for the current crafting task.
     $item.item.dependencies | each { |dependency|
+      # TODO: Correct Loop:
+      #   Define Dependencies of one unit of "target to be crafted items" ->
+      #   Withdraw these ->
+      #   Craft the one unit of "target to be crafted items" ->
+      #   Deposit character inventory content ->
+      #   The cycle of life continues
       # Minimum desired item dependency quantity, contained in bank.
       # Means, if you have several dependencies, like 5 iron and 3 feather for iron_boots and
       # your bank features 500 iron but only 3 feather, then
@@ -473,7 +493,7 @@ export def action_retrieve_on_empty [
   x: int        # X coordinate on the map of workshop.
   y: int        # Y coordinate on the map of workshop.
   action_name: string = "crafting" # Name of the action: crafting
-]: any -> list<record<code: string, crafted: bool>> {
+]: nothing -> list<record<code: string, crafted: bool>> {
 
   let items_to_craft: list<record<code: string, quantity: int>> = (reset_retrieval_flat $token $char_name $items)
 
@@ -484,6 +504,11 @@ export def action_retrieve_on_empty [
         crafted: false
       }
     })
+  }
+
+  # Prevent inventory full events.
+  if (char_inventory_any $token $char_name) {
+    store $token $char_name
   }
 
   $items_to_craft | each { |item_tbl|
