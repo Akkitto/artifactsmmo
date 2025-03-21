@@ -210,8 +210,8 @@ export def "craft resource copper all" [
     { code: "copper_dagger" quantity: 30 }
     { code: "copper_helmet" quantity: 30 }
     { code: "copper_boots" quantity: 10 }
-    # { code: "copper_legs_armor" quantity: 10 }
-    # { code: "copper_armor" quantity: 10 }
+    { code: "copper_legs_armor" quantity: 10 }
+    { code: "copper_armor" quantity: 20 }
   ]
 }
 

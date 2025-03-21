@@ -89,8 +89,9 @@ Generic `xp` is referring to character level, which is only gainable through suc
 - [x] 4th Character crafting more than just Copper
 - [x] 5th Character Alchemist gathering Sunflowers & Fishing
 - [x] Move project to dedicated Git repository
+- [x] When withdrawing resources for crafting, make sure withdrawn amount does not stack with already existing content in inventory beyond inventory limit.
+- [ ] Do not attempt to craft items, which are beyond the character's level.
 - [ ] Fix `info-*.nu` import paths
-- [ ] When withdrawing resources for crafting, make sure withdrawn amount does not stack with already existing content in inventory beyond inventory limit.
 - [ ] When starting `charloop-*.nu` script, wait for possible cooldown of character, first.
 - [ ] Add `charloop.nu` wrapper.
 - [ ] Add HTTP Base Module

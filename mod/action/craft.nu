@@ -245,6 +245,23 @@ def craft_retrieve_flat [
         }
       } | math min)
     }
+  } | each { |item|
+    # Reduce quantity of "target to be crafted items" to an amount, which
+    # at maximum does not exceed a total amount of "crafting resource dependency items", in the inventory.
+    # So, if we need 60 `copper` and 50 `feather`, each would fit into inventory on its own, but
+    # not together, as they take more than the default maximum inventory space, when combined.
+    {
+      item: $item.item
+      quantity_max: $item.quantity_max
+      quantity_producable: (do {
+        let dependency_item_quantity_sum = ($item.item.dependencies | get quantity | math sum)
+        if ($dependency_item_quantity_sum < 100) {
+          (100 / $dependency_item_quantity_sum | math floor)
+        } else {
+          (100 / $dependency_item_quantity_sum | math ceil)
+        }
+      })
+    }
   } | each { |item| # Withdraw only as much "crafting resource dependency items", as are needed for the current crafting task.
     $item.item.dependencies | each { |dependency|
       # TODO: Correct Loop:
