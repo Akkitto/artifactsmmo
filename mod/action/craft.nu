@@ -250,9 +250,10 @@ def craft_retrieve_flat [
     # at maximum does not exceed a total amount of "crafting resource dependency items", in the inventory.
     # So, if we need 60 `copper` and 50 `feather`, each would fit into inventory on its own, but
     # not together, as they take more than the default maximum inventory space, when combined.
+    let quantity_max = $item.quantity_max # TODO: Implement maximum to be produced amount, independent of bank amount.
     {
       item: $item.item
-      quantity_max: $item.quantity_max
+      quantity_max: $quantity_max
       quantity_producable: (do {
         let dependency_item_quantity_sum = ($item.item.dependencies | get quantity | math sum)
         if ($dependency_item_quantity_sum < 100) {
@@ -260,7 +261,13 @@ def craft_retrieve_flat [
         } else {
           (100 / $dependency_item_quantity_sum | math ceil)
         }
-      })
+      } | do {
+        if ($quantity_max > 0) {
+          $in | append $quantity_max
+        } else {
+          $in
+        }
+      } | math min)
     }
   } | each { |item| # Withdraw only as much "crafting resource dependency items", as are needed for the current crafting task.
     $item.item.dependencies | each { |dependency|
