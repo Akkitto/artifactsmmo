@@ -14,6 +14,7 @@ use mod/char/char_get.nu
 use mod/loop/loop_gather.nu
 use mod/loop/loop_fight.nu
 use mod/loop/loop_craft_copper.nu
+use mod/loop/loop_craft_old.nu
 use mod/loop/loop_craft.nu
 
 export use mod/move.nu
@@ -161,34 +162,42 @@ export def "fight monster chicken" [
 }
 
 # Craft.
-export def "craft" [
+export def "craft_old" [
   name: string # Name of the existing character.
   items: list<record<code: string quantity: int>> # Items to craft and the amount of those items, that should be available in the bank.
   x: int       # X coordinate on the map.
   y: int       # Y coordinate on the map.
 ] {
-  loop_craft craft $env.ARTMMO_API_TOKEN $name $items $x $y
+  loop_craft_old craft $env.ARTMMO_API_TOKEN $name $items $x $y
+}
+
+# Craft.
+export def "craft" [
+  name: string # Name of the existing character.
+  items: list<record<code: string quantity: int>> # Items to craft and the amount of those items, that should be available in the bank.
+] {
+  loop_craft loop $env.ARTMMO_API_TOKEN $name $items
 }
 
 # Craft copper.
-export def "craft resource copper old" [
+export def "craft_old resource copper old" [
   name: string # Name of the existing character.
 ] {
   loop_craft_copper craft $env.ARTMMO_API_TOKEN $name [ "copper" ] $env.ARTMMO_WORKSHOP_MINING.x $env.ARTMMO_WORKSHOP_MINING.y
 }
 
 # Craft copper.
-export def "craft resource copper" [
+export def "craft_old resource copper" [
   name: string # Name of the existing character.
 ] {
-  craft $name [ { code: "copper" quantity: -100 } ] $env.ARTMMO_WORKSHOP_MINING.x $env.ARTMMO_WORKSHOP_MINING.y
+  craft_old $name [ { code: "copper" quantity: -100 } ] $env.ARTMMO_WORKSHOP_MINING.x $env.ARTMMO_WORKSHOP_MINING.y
 }
 
 # Craft copper boots.
-export def "craft resource copper_boots" [
+export def "craft_old resource copper_boots" [
   name: string # Name of the existing character.
 ] {
-  craft $name [ { code: "copper_boots" quantity: 1 } ] $env.ARTMMO_WORKSHOP_MINING.x $env.ARTMMO_WORKSHOP_MINING.y
+  craft_old $name [ { code: "copper_boots" quantity: 1 } ] $env.ARTMMO_WORKSHOP_MINING.x $env.ARTMMO_WORKSHOP_MINING.y
 }
 
 # Craft all copper gear.
@@ -203,26 +212,26 @@ export def "craft resource copper all" [
     { code: "copper_boots" quantity: 10 }
     # { code: "copper_legs_armor" quantity: 10 }
     # { code: "copper_armor" quantity: 10 }
-  ] $env.ARTMMO_WORKSHOP_MINING.x $env.ARTMMO_WORKSHOP_MINING.y
+  ]
 }
 
 # Craft iron.
-export def "craft resource iron" [
+export def "craft_old resource iron" [
   name: string # Name of the existing character.
 ] {
-  craft $name [ { code: "iron" quantity: -100 } ] $env.ARTMMO_WORKSHOP_MINING.x $env.ARTMMO_WORKSHOP_MINING.y
+  craft_old $name [ { code: "iron" quantity: -100 } ] $env.ARTMMO_WORKSHOP_MINING.x $env.ARTMMO_WORKSHOP_MINING.y
 }
 
 # Craft iron boots.
-export def "craft resource iron_boots" [
+export def "craft_old resource iron_boots" [
   name: string # Name of the existing character.
 ] {
-  craft $name [ { code: "iron_boots" quantity: 1 } ] $env.ARTMMO_WORKSHOP_MINING.x $env.ARTMMO_WORKSHOP_MINING.y
+  craft_old $name [ { code: "iron_boots" quantity: 1 } ] $env.ARTMMO_WORKSHOP_MINING.x $env.ARTMMO_WORKSHOP_MINING.y
 }
 
 # Craft ash planks.
-export def "craft resource ash_plank" [
+export def "craft_old resource ash_plank" [
   name: string # Name of the existing character.
 ] {
-  craft $name [ { code: "ash_plank" quantity: -100 } ] $env.ARTMMO_WORKSHOP_WOODCUTTING.x $env.ARTMMO_WORKSHOP_WOODCUTTING.y
+  craft_old $name [ { code: "ash_plank" quantity: -100 } ] $env.ARTMMO_WORKSHOP_WOODCUTTING.x $env.ARTMMO_WORKSHOP_WOODCUTTING.y
 }
