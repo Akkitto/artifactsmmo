@@ -184,6 +184,7 @@ def craft_retrieve_flat [
     if ($items | is-not-empty) {
       store $token $name
       $items
+      | sort-by quantity --reverse
     } else {
       return []
     }
@@ -257,11 +258,14 @@ def craft_retrieve_flat [
       # your bank features 500 iron but only 3 feather, then
       # you only need to retrieve 3 feather and 5 iron, as all the extra iron is redundant, since
       # we can only craft a single iron_boots product with 3 feather.
+      move bank $token $name
+
       let bank_item_quantity_desired: int = ($dependency.quantity * $item.quantity_producable)
       let payload = {
         code: $dependency.code
         quantity: $bank_item_quantity_desired
       }
+
       let resp_withdraw = (
         http post
             --content-type application/json
@@ -315,7 +319,6 @@ def craft_retrieve_flat [
       )} catch { |err|
         print 'Error in "common craft_retrieve_flat.$items_to_craft"'
         print $err
-        try { print $"Char Name: ($name)" }
         print $"Char Name: ($name)"
         print $"Action Name: ($action_name)"
         print $"Item to Craft: ($item)"
