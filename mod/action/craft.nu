@@ -183,8 +183,7 @@ def craft_retrieve_flat [
     let items = $in # list<record<item: record quantity: int>>
     if ($items | is-not-empty) {
       store $token $name
-      $items
-      | sort-by quantity --reverse
+      $items | sort-by quantity --reverse
     } else {
       return []
     }
@@ -271,12 +270,6 @@ def craft_retrieve_flat [
     }
   } | each { |item| # Withdraw only as much "crafting resource dependency items", as are needed for the current crafting task.
     $item.item.dependencies | each { |dependency|
-      # TODO: Correct Loop:
-      #   Define Dependencies of one unit of "target to be crafted items" ->
-      #   Withdraw these ->
-      #   Craft the one unit of "target to be crafted items" ->
-      #   Deposit character inventory content ->
-      #   The cycle of life continues
       # Minimum desired item dependency quantity, contained in bank.
       # Means, if you have several dependencies, like 5 iron and 3 feather for iron_boots and
       # your bank features 500 iron but only 3 feather, then

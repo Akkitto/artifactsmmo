@@ -90,14 +90,16 @@ Generic `xp` is referring to character level, which is only gainable through suc
 - [x] 5th Character Alchemist gathering Sunflowers & Fishing
 - [x] Move project to dedicated Git repository
 - [x] When withdrawing resources for crafting, make sure withdrawn amount does not stack with already existing content in inventory beyond inventory limit.
+- [ ] Optionally, craft items recursively.
 - [ ] Do not attempt to craft items, which are beyond the character's level.
 - [ ] Fix `info-*.nu` import paths
-- [ ] When starting `charloop-*.nu` script, wait for possible cooldown of character, first.
-- [ ] Add `charloop.nu` wrapper.
-- [ ] Add HTTP Base Module
 - [ ] Dynamically pull game's available resources, weapons, gears, jewelry, etc. on a schedule and write into SQLite3 database, to minimise HTTP API requests.
-- [ ] Rotate characters through charloops, to efficiently maximise character level leverage.
-- [ ] Automate Gear & Weapon Management
+- [ ] When starting `charloop-*.nu` script, wait for possible cooldown of character, first.
+- [ ] Add `charloop.nu` wrapper for `charloop-*.nu` scripts
+- [ ] Add HTTP Base Module => all raw `http` calls in their own module, including handling of HTTP status codes
+- [ ] Automate Gear & Weapon Management => Craft -> Deposit -> if available & needed -> Withdraw -> Equip
+- [ ] Automate Inventory & Bank Capacity Management
+- [ ] Automate character rotation through charloops, to efficiently maximise character level leverage.
 - [ ] Terraform Character Creation
 - [ ] Terraform Equipment Change
 - [ ] Terraform Craft Weapon
