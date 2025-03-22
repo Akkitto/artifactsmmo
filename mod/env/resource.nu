@@ -3,12 +3,12 @@
 export-env {
   $env.ARTMMO_RESOURCE_DROP_FEATHER = {
     code: "feather"
-    workshop: $env.ARTMMO_WORKSHOP_MINING
+    workshop: null
     dependencies: null
   }
   $env.ARTMMO_RESOURCE_METAL_ORE_COPPER = {
     code: "copper_ore"
-    workshop: $env.ARTMMO_WORKSHOP_MINING
+    workshop: null
     dependencies: null
   }
   $env.ARTMMO_RESOURCE_METAL_COPPER = {
@@ -24,7 +24,7 @@ export-env {
   }
   $env.ARTMMO_RESOURCE_METAL_ORE_IRON = {
     code: "iron_ore"
-    workshop: $env.ARTMMO_WORKSHOP_MINING
+    workshop: null
     dependencies: null
   }
   $env.ARTMMO_RESOURCE_METAL_IRON = {
@@ -40,12 +40,12 @@ export-env {
   }
   $env.ARTMMO_RESOURCE_WOOD_LOG_ASH = {
     code: "ash_wood"
-    workshop: $env.ARTMMO_WORKSHOP_MINING
+    workshop: null
     dependencies: null
   }
   $env.ARTMMO_RESOURCE_WOOD_ASH = {
     code: "ash_plank"
-    workshop: $env.ARTMMO_WORKSHOP_MINING
+    workshop: $env.ARTMMO_WORKSHOP_WOODCUTTING
     dependencies: [
       {
         code: $env.ARTMMO_RESOURCE_WOOD_LOG_ASH.code
