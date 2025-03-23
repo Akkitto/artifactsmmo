@@ -1,17 +1,15 @@
 #!/usr/bin/env nu
 
-# TODO: `bank list` globally and only go there, if desired items are actually available. Otherwise, just let the character remain on its place.
-
 use std/assert
 
-use move.nu
-use cooldown.nu
-use poi/bank.nu
+use ../move.nu
+use ../cooldown.nu
+use ../poi/bank.nu
 
-use char/char_get.nu
+use ../char/char_get.nu
 
 export-env {
-  use env/product.nu
+  use ../env/product.nu
 }
 
 # Check, whether any items are in character's inventory.

@@ -6,7 +6,6 @@
 ## The difference between the wrappers here, like the ones for `mod/move.nu` is, that
 ## these integrate API token, whereas the other ones need the API token provided on each call.
 
-use mod/common.nu
 use mod/move.nu
 use mod/cooldown.nu
 use mod/char/char_create.nu

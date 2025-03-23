@@ -6,7 +6,7 @@
 
 use ../move.nu
 use ../cooldown.nu
-use ../common.nu
+use ../action/gather.nu
 
 # Character in a fighting loop.
 # API Documentation: https://api.artifactsmmo.com/docs/#/operations/action_fight_my__name__action_fight_post
@@ -33,6 +33,6 @@ export def fight [
     cooldown char (($resp_rest.data.hp_restored) / 5 | math ceil | into int) 3
 
     print "Fighting... Proceed."
-    print (common action_store_on_full $token $name "fight")
+    print (gather action_store_on_full $token $name "fight")
   }
 }

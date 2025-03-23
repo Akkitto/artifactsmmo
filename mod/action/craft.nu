@@ -255,18 +255,22 @@ def craft_retrieve_flat [
       quantity_max: $quantity_max
       quantity_producable: (do {
         let dependency_item_quantity_sum = ($item.item.dependencies | get quantity | math sum)
-        if ($dependency_item_quantity_sum < 100) {
-          (100 / $dependency_item_quantity_sum | math floor)
-        } else {
-          (100 / $dependency_item_quantity_sum | math ceil)
-        }
+        [
+          (if ($dependency_item_quantity_sum < 100) {
+            (100 / $dependency_item_quantity_sum | math floor)
+          } else {
+            (100 / $dependency_item_quantity_sum | math ceil)
+          })
+        ]
       } | do {
         if ($quantity_max > 0) {
           $in | append $quantity_max
         } else {
           $in
         }
-      } | math min)
+      }
+      | append $item.quantity_producable
+      | math min)
     }
   } | each { |item| # Withdraw only as much "crafting resource dependency items", as are needed for the current crafting task.
     $item.item.dependencies | each { |dependency|
@@ -334,7 +338,7 @@ def craft_retrieve_flat [
           quantity: $item.quantity
         }
       )} catch { |err|
-        print 'Error in "common craft_retrieve_flat.$items_to_craft"'
+        print 'Error in "craft craft_retrieve_flat.$items_to_craft"'
         print $err
         print $"Char Name: ($name)"
         print $"Action Name: ($action_name)"
@@ -363,13 +367,13 @@ def craft_retrieve_flat [
       }
       {
         item: $item
-        resp: $resp.details
+        resp: $resp.body.error.data
         crafted: false
       }
     } else {
       {
         item: $item
-        resp: $resp.details
+        resp: $resp.body.data.details
         crafted: true
       }
     }
