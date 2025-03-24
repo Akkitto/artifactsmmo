@@ -24,7 +24,7 @@ export def loop [
       print "None crafted! Checking again in 2 minutes..."
       sleep 120sec
     } else {
-      print ($items_result | into record)
+      print ($items_result | to nuon | from nuon)
     }
   }
 }

@@ -38,6 +38,27 @@ export-env {
       }
     ]
   }
+  $env.ARTMMO_RESOURCE_ROCK_COAL = {
+    code: "coal"
+    workshop: null
+    dependencies: null
+  }
+  $env.ARTMMO_RESOURCE_METAL_STEEL = {
+    code: "steel"
+    workshop: $env.ARTMMO_WORKSHOP_MINING
+    dependencies: [
+      {
+        code: $env.ARTMMO_RESOURCE_METAL_ORE_IRON.code
+        quantity: 3
+        resource: $env.ARTMMO_RESOURCE_METAL_ORE_IRON
+      }
+      {
+        code: $env.ARTMMO_RESOURCE_ROCK_COAL.code
+        quantity: 7
+        resource: $env.ARTMMO_RESOURCE_ROCK_COAL
+      }
+    ]
+  }
   $env.ARTMMO_RESOURCE_WOOD_LOG_ASH = {
     code: "ash_wood"
     workshop: null
