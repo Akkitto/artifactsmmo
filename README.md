@@ -90,6 +90,7 @@ Generic `xp` is referring to character level, which is only gainable through suc
 - [x] 5th Character Alchemist gathering Sunflowers & Fishing
 - [x] Move project to dedicated Git repository
 - [x] When withdrawing resources for crafting, make sure withdrawn amount does not stack with already existing content in inventory beyond inventory limit.
+- [ ] When attempting to craft, but item dependencies are not contained in bank in sufficient quantities, log this issue and sleep in loop.
 - [ ] Optionally, craft items recursively.
 - [ ] Do not attempt to craft items, which are beyond the character's level.
 - [ ] Fix `info-*.nu` import paths
