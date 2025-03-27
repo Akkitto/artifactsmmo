@@ -59,6 +59,22 @@ export-env {
       }
     ]
   }
+  $env.ARTMMO_RESOURCE_METAL_ORE_GOLD = {
+    code: "gold_ore"
+    workshop: null
+    dependencies: null
+  }
+  $env.ARTMMO_RESOURCE_METAL_GOLD = {
+    code: "gold"
+    workshop: $env.ARTMMO_WORKSHOP_MINING
+    dependencies: [
+      {
+        code: $env.ARTMMO_RESOURCE_METAL_ORE_GOLD.code
+        quantity: 10
+        resource: $env.ARTMMO_RESOURCE_METAL_ORE_GOLD
+      }
+    ]
+  }
   $env.ARTMMO_RESOURCE_WOOD_LOG_ASH = {
     code: "ash_wood"
     workshop: null
