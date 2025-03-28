@@ -1,0 +1,39 @@
+#!/usr/bin/env nu
+
+use ../cooldown.nu
+
+# Pull Active Events
+# https://api.artifactsmmo.com/docs/#/operations/get_all_active_events_events_active_get
+def pull_active_active [
+  #token: string # API Authentication Token
+  page_count?: int = 1
+  page_size?: int = 100
+] {
+  let resp = try {(
+    http get
+        --full
+        --allow-errors
+        --headers [
+          Accept application/json
+          #Authorization $"Bearer ($token)"
+        ]
+      $"https://api.artifactsmmo.com/events/active?size=($page_size)&page=($page_count)"
+  )} catch { |err|
+    print $err
+  }
+  $resp.body
+}
+
+def pull_active []: nothing -> list<record> {
+  let page_size = 100
+  let init = (pull_active_active 1 $page_size)
+  let events_init = $init.data
+  let pages_total = $init.pages
+  let events: list<record> = if ($pages_total > 1) {
+    2..($pages_total) | each {||} | reduce --fold $events_init { |page, events|
+      $events | append (pull_active_active $page $page_size).data
+    }
+  } else { $events_init }
+  cooldown char 60 0 # TODO: Manage cooldown through global rate limit watch.
+  $events
+}

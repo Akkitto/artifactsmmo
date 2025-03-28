@@ -1,5 +1,7 @@
 #!/usr/bin/env nu
 
+use ../cooldown.nu
+
 # List page of items in bank.
 def list_page [
   token: string # API Authentication Token
@@ -24,15 +26,16 @@ def list_page [
 # Perform desired action, then store inventory content into bank, if inventory is full.
 export def list [
   token: string # API Authentication Token
-] {
+]: nothing -> list<record<code: string, quantity: int>> {
   let page_size = 100
   let init = (list_page $token 1 $page_size)
   let items_init = $init.data
   let pages_total = $init.pages
-  let items: list<record<string, int>> = if ($pages_total > 1) {
+  let items: list<record<code: string, quantity: int>> = if ($pages_total > 1) {
     2..($pages_total) | each {||} | reduce --fold $items_init { |page, items|
       $items | append (list_page $token $page $page_size).data
     }
   } else { $items_init }
+  cooldown char 60 0 # TODO: Manage cooldown through global rate limit watch.
   $items
 }
