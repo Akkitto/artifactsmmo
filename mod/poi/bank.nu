@@ -32,10 +32,11 @@ export def list [
   let items_init = $init.data
   let pages_total = $init.pages
   let items: list<record<code: string, quantity: int>> = if ($pages_total > 1) {
-    2..($pages_total) | each {||} | reduce --fold $items_init { |page, items|
+    let r = 2..($pages_total) | each {||} | reduce --fold $items_init { |page, items|
       $items | append (list_page $token $page $page_size).data
     }
-    cooldown char 60 0 # TODO: Manage cooldown through global rate limit watch.
+    cooldown char 60 0 | ignore # TODO: Manage cooldown through global rate limit watch.
+    $r
   } else { $items_init }
   $items
 }

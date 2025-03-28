@@ -4,7 +4,7 @@ use ../cooldown.nu
 
 # Pull Active Events (Raw HTTP Response Body)
 # https://api.artifactsmmo.com/docs/#/operations/get_all_active_events_events_active_get
-def pull_active_active [
+def pull_active_page [
   #token: string # API Authentication Token
   page_count?: int = 1
   page_size?: int = 100
@@ -27,14 +27,15 @@ def pull_active_active [
 # Pull Active Events
 def pull_active []: nothing -> list<record> {
   let page_size = 100
-  let init = (pull_active_active 1 $page_size)
+  let init = (pull_active_page 1 $page_size)
   let events_init = $init.data
   let pages_total = $init.pages
   let events: list<record> = if ($pages_total > 1) {
-    2..($pages_total) | each {||} | reduce --fold $events_init { |page, events|
-      $events | append (pull_active_active $page $page_size).data
+    let r = 2..($pages_total) | each {||} | reduce --fold $events_init { |page, events|
+      $events | append (pull_active_page $page $page_size).data
     }
-    cooldown char 60 0 # TODO: Manage cooldown through global rate limit watch.
+    cooldown char 60 0 | ignore # TODO: Manage cooldown through global rate limit watch.
+    $r
   } else { $events_init }
   $events
 }
