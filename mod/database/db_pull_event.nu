@@ -34,13 +34,13 @@ def pull_active []: nothing -> list<record> {
     2..($pages_total) | each {||} | reduce --fold $events_init { |page, events|
       $events | append (pull_active_active $page $page_size).data
     }
+    cooldown char 60 0 # TODO: Manage cooldown through global rate limit watch.
   } else { $events_init }
-  cooldown char 60 0 # TODO: Manage cooldown through global rate limit watch.
   $events
 }
 
 # Pull Active Events into SQLite Rows
-def pull_active_into_sql []: nothing -> list<record> {
+export def pull_active_into_sql []: nothing -> list<record> {
   let timestamp = (date now | format date '%s')
   pull_active
   | each { |event|
@@ -48,8 +48,8 @@ def pull_active_into_sql []: nothing -> list<record> {
       timestamp: $timestamp
       map_x: $event.map.x
       map_y: $event.map.y
-      content_type: $event.content.type
-      content_code: $event.content.code
+      content_type: $event.map.content.type
+      content_code: $event.map.content.code
       duration: $event.duration
       expiration: $event.expiration
       created_at: $event.created_at

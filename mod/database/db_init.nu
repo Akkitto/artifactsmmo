@@ -11,6 +11,8 @@
 # open nudb.sqlite | schema
 # stor export --file-name nudb.sqlite
 
+use db_pull_event.nu
+
 const dir = "persistence/"
 
 ## https://api.artifactsmmo.com/docs/#/operations/get_all_active_events_events_active_get
@@ -84,6 +86,11 @@ export def init [
   } | each { |tbl|
     # https://www.nushell.sh/commands/docs/stor_create.html
     stor create --table-name $tbl.name --columns $tbl.columns
+  }
+
+  db_pull_event pull_active_into_sql
+  | each { ||
+    stor insert --table-name $tbl_event.name
   }
 
   # https://www.nushell.sh/commands/docs/rm.html

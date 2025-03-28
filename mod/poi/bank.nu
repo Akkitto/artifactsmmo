@@ -35,7 +35,7 @@ export def list [
     2..($pages_total) | each {||} | reduce --fold $items_init { |page, items|
       $items | append (list_page $token $page $page_size).data
     }
+    cooldown char 60 0 # TODO: Manage cooldown through global rate limit watch.
   } else { $items_init }
-  cooldown char 60 0 # TODO: Manage cooldown through global rate limit watch.
   $items
 }
