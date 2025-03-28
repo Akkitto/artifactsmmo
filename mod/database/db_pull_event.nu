@@ -2,7 +2,7 @@
 
 use ../cooldown.nu
 
-# Pull Active Events
+# Pull Active Events (Raw HTTP Response Body)
 # https://api.artifactsmmo.com/docs/#/operations/get_all_active_events_events_active_get
 def pull_active_active [
   #token: string # API Authentication Token
@@ -24,6 +24,7 @@ def pull_active_active [
   $resp.body
 }
 
+# Pull Active Events
 def pull_active []: nothing -> list<record> {
   let page_size = 100
   let init = (pull_active_active 1 $page_size)
@@ -36,4 +37,22 @@ def pull_active []: nothing -> list<record> {
   } else { $events_init }
   cooldown char 60 0 # TODO: Manage cooldown through global rate limit watch.
   $events
+}
+
+# Pull Active Events into SQLite Rows
+def pull_active_into_sql []: nothing -> list<record> {
+  let timestamp = (date now | format date '%s')
+  pull_active
+  | each { |event|
+    {
+      timestamp: $timestamp
+      map_x: $event.map.x
+      map_y: $event.map.y
+      content_type: $event.content.type
+      content_code: $event.content.code
+      duration: $event.duration
+      expiration: $event.expiration
+      created_at: $event.created_at
+    }
+  }
 }

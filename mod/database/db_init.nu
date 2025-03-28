@@ -47,7 +47,7 @@ const tbl_event = { # https://www.nushell.sh/commands/docs/stor_create.html#exam
     map_x: int
     map_y: int
     content_type: str
-    code: str
+    content_code: str
     duration: int
     expiration: str
     created_at: str
