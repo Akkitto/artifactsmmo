@@ -10,3 +10,85 @@
 # open nudb.sqlite | query db "SELECT * FROM nudb"
 # open nudb.sqlite | schema
 # stor export --file-name nudb.sqlite
+
+const dir = "persistence/"
+
+## https://api.artifactsmmo.com/docs/#/operations/get_all_active_events_events_active_get
+# {
+#   "data": [
+#     {
+#       "name": "string",
+#       "code": "string",
+#       "map": {
+#         "name": "string",
+#         "skin": "string",
+#         "x": 0,
+#         "y": 0,
+#         "content": {
+#           "type": "monster",
+#           "code": "string"
+#         }
+#       },
+#       "previous_skin": "string",
+#       "duration": 0,
+#       "expiration": "2019-08-24T14:15:22Z",
+#       "created_at": "2019-08-24T14:15:22Z"
+#     }
+#   ],
+#   "total": 0,
+#   "page": 1,
+#   "size": 1,
+#   "pages": 0
+# }
+const tbl_event = { # https://www.nushell.sh/commands/docs/stor_create.html#examples
+  name: "art_event"
+  columns: {
+    timestamp: datetime
+    map_x: int
+    map_y: int
+    content_type: str
+    code: str
+    duration: int
+    expiration: str
+    created_at: str
+  }
+}
+
+def tbls [] { stor open | schema | get tables }
+def tbl_exists []: string -> bool { $in in (tbls) }
+
+export def init [
+  path: string = $"($dir)artifactsmmo.sqlite"
+] {
+  # https://www.nushell.sh/commands/docs/path_exists.html
+  if not ($dir | path exists) { mkdir $dir }
+
+  # https://www.nushell.sh/commands/docs/stor_reset.html
+  stor reset
+  # https://www.nushell.sh/commands/docs/stor_import.html
+  stor import --file-name $path
+
+  [
+    "nudb"
+  ] | filter { |tbl|
+    $tbl | tbl_exists
+  } | each { |tbl|
+    # https://www.nushell.sh/commands/docs/stor_delete.html
+    stor delete --table-name $tbl
+  }
+
+  [
+    $tbl_event
+  ] | filter { |tbl|
+    not ($tbl.name | tbl_exists)
+  } | each { |tbl|
+    # https://www.nushell.sh/commands/docs/stor_create.html
+    stor create --table-name $tbl.name --columns $tbl.columns
+  }
+
+  # https://www.nushell.sh/commands/docs/rm.html
+  rm --permanent $path
+
+  # https://www.nushell.sh/commands/docs/stor_export.html
+  stor export --file-name $path
+}

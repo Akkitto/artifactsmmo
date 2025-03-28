@@ -9,3 +9,6 @@
 
 # Contains API Token, Character name, etc.
 env.nu
+
+# Generated on demand
+persistence/artifactsmmo.sqlite
