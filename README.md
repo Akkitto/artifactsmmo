@@ -10,9 +10,6 @@ Then, fill the required information inside `env.nu`.
 ## Project Structure
 * `init.nu` -> run, each time, after adding a module to the project.
 * `init-char.nu` -> create a new character.
-* `info-char.nu` -> retrieve info about a specific character.
-* `info-monster.nu` -> retrieve info about a specific monster.
-* `info-map.nu` -> retrieve info about a specific map tile.
 * `charloop-*.nu` -> runnable Nu scripts, representing gameplay loops for each character.
 * `mod.nu` -> wrapper for all modules, to be imported by runnable Nu scripts.
 * `mod/` -> contains all modules, wrapped by `mod.nu`.
@@ -21,6 +18,9 @@ Then, fill the required information inside `env.nu`.
 * `mod/char/` -> contains modules for managing a character.
 * `mod/poi/` -> contains modules for points of interest on the game's map.
 * `mod/loop/` -> contains modules for base gameplay loops, like fighting, gathering & crafting.
+* `info/info-char.nu` -> retrieve info about a specific character.
+* `info/info-monster.nu` -> retrieve info about a specific monster.
+* `info/info-map.nu` -> retrieve info about a specific map tile.
 
 ### How to add a new Gameplay Loop for a character
 
@@ -90,10 +90,11 @@ Generic `xp` is referring to character level, which is only gainable through suc
 - [x] 5th Character Alchemist gathering Sunflowers & Fishing
 - [x] Move project to dedicated Git repository
 - [x] When withdrawing resources for crafting, make sure withdrawn amount does not stack with already existing content in inventory beyond inventory limit.
+- [x] Fix `info-*.nu` import paths
+- [ ] When gathering on southern map tiles, return to southern bank, to reduce move cost.
 - [ ] When attempting to craft, but item dependencies are not contained in bank in sufficient quantities, log this issue and sleep in loop.
 - [ ] Optionally, craft items recursively.
 - [ ] Do not attempt to craft items, which are beyond the character's level.
-- [ ] Fix `info-*.nu` import paths
 - [ ] Dynamically pull game's available resources, weapons, gears, jewelry, etc. on a schedule and write into SQLite3 database, to minimise HTTP API requests.
 - [ ] When starting `charloop-*.nu` script, wait for possible cooldown of character, first.
 - [ ] Add `charloop.nu` wrapper for `charloop-*.nu` scripts
