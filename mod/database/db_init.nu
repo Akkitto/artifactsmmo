@@ -13,6 +13,7 @@
 
 use db_pull_event.nu
 use db_pull_resource.nu
+use db_pull_monster.nu
 
 const dir = "persistence/"
 
@@ -88,7 +89,71 @@ const tbl_resource = { # https://www.nushell.sh/commands/docs/stor_create.html#e
     code: str
     skill: str # mining | woodcutting | fishing | alchemy
     level: int
-    drops_code: str # SQLite JSON1
+    drops: str # SQLite JSON1
+  }
+}
+
+## https://api.artifactsmmo.com/docs/#/operations/get_all_monsters_monsters_get
+# {
+#   "data": [
+#     {
+#       "name": "string",
+#       "code": "string",
+#       "level": 0,
+#       "hp": 0,
+#       "attack_fire": 0,
+#       "attack_earth": 0,
+#       "attack_water": 0,
+#       "attack_air": 0,
+#       "res_fire": 0,
+#       "res_earth": 0,
+#       "res_water": 0,
+#       "res_air": 0,
+#       "critical_strike": 0,
+#       "effects": [
+#         {
+#           "code": "string",
+#           "value": 0
+#         }
+#       ],
+#       "min_gold": 0,
+#       "max_gold": 0,
+#       "drops": [
+#         {
+#           "code": "string",
+#           "rate": 1,
+#           "min_quantity": 1,
+#           "max_quantity": 1
+#         }
+#       ]
+#     }
+#   ],
+#   "total": 0,
+#   "page": 1,
+#   "size": 1,
+#   "pages": 0
+# }
+const tbl_monster = {
+  name: "art_monster"
+  columns: {
+    timestamp: datetime
+    name: str
+    code: str
+    level: int
+    hp: int
+    attack_fire: int
+    attack_earth: int
+    attack_water: int
+    attack_air: int
+    res_fire: int
+    res_earth: int
+    res_water: int
+    res_air: int
+    critical_strike: int
+    min_gold: int
+    max_gold: int
+    effects: str # SQLite JSON1
+    drops: str # SQLite JSON1
   }
 }
 
@@ -118,6 +183,7 @@ export def init [
   [
     $tbl_event
     $tbl_resource
+    $tbl_monster
   ] | filter { |tbl|
     not ($tbl.name | tbl_exists)
   } | each { |tbl|
@@ -133,6 +199,11 @@ export def init [
   db_pull_resource pull_resources_into_sql
   | each { ||
     stor insert --table-name $tbl_resource.name
+  }
+
+  db_pull_monster pull_monster_into_sql
+  | each { ||
+    stor insert --table-name $tbl_monster.name
   }
 
   # https://www.nushell.sh/commands/docs/rm.html

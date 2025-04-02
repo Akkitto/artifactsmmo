@@ -51,7 +51,7 @@ export def pull_resources_into_sql []: nothing -> list<record> {
       code: $resource.code
       skill: $resource.skill # mining | woodcutting | fishing | alchemy
       level: $resource.level
-      drops_code: ($resource.drops | to json --raw)
+      drops: ($resource.drops | to json --raw)
     }
   }
 }
