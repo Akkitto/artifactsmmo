@@ -32,7 +32,7 @@ export def fight [
 
     cooldown char (($resp_rest.data.hp_restored) / 5 | math ceil | into int) 3
 
-    print "Fighting... Proceed."
+    print $"Fighting at ($x):($y) by ($name)."
     print (gather action_store_on_full $token $name "fight")
   }
 }

@@ -17,7 +17,7 @@ export def gather [
 ] {
   while true {
     try { move wait $token $name $x $y } catch { |err| print $"Failed to move. Skip. Reason: ($err.msg)"; continue } # TODO: Properly handle DNS name resolution hiccups.
-    print "Gathering... Proceed."
+    print $"Gathering at ($x):($y) by ($name)."
     print (gather action_store_on_full $token $name "gathering")
   }
 }

@@ -16,14 +16,12 @@ export def loop [
   items: list<record<code: string quantity: int>> # Items to craft and the amount of those items, that should be available in the bank.
 ] {
   while true {
-    print "Following items were requested to be crafted:"
-    print ($items)
-    print "Proceeding to craft..."
+    print $"Crafting the following items by ($name):(char newline)($items)"
     let items_result = (craft auto $token $name $items)
     if ($items_result | filter { |item| not $item.crafted } | length) == ($items | length) {
       print "None crafted! Checking again in 2 minutes..."
       sleep 120sec
-    } else {
+      } else {
       print ($items_result | to nuon | from nuon)
     }
   }
