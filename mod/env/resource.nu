@@ -75,6 +75,22 @@ export-env {
       }
     ]
   }
+  $env.ARTMMO_RESOURCE_METAL_ORE_MITHRIL = {
+    code: "mithril_ore"
+    workshop: null
+    dependencies: null
+  }
+  $env.ARTMMO_RESOURCE_METAL_MITHRIL = {
+    code: "mithril"
+    workshop: $env.ARTMMO_WORKSHOP_MINING
+    dependencies: [
+      {
+        code: $env.ARTMMO_RESOURCE_METAL_ORE_MITHRIL.code
+        quantity: 10
+        resource: $env.ARTMMO_RESOURCE_METAL_ORE_MITHRIL
+      }
+    ]
+  }
   $env.ARTMMO_RESOURCE_WOOD_LOG_ASH = {
     code: "ash_wood"
     workshop: null

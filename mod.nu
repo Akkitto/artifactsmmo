@@ -121,6 +121,13 @@ export def "gather rock gold" [
   gather $name $env.ARTMMO_ROCK_GOLD.x $env.ARTMMO_ROCK_GOLD.y
 }
 
+# Gather mithril ore.
+export def "gather rock mithril" [
+  name: string  # Name of the existing character.
+] {
+  gather $name $env.ARTMMO_ROCK_MITHRIL.x $env.ARTMMO_ROCK_MITHRIL.y
+}
+
 # Gather ash tree.
 export def "gather tree ash" [
   name: string  # Name of the existing character.

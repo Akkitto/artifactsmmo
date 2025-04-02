@@ -12,6 +12,7 @@ export-env {
   $env.ARTMMO_ROCK_IRON = { x: 1 y: 7 }
   $env.ARTMMO_ROCK_COAL = { x: 1 y: 6 }
   $env.ARTMMO_ROCK_GOLD = { x: 6 y: -3 }
+  $env.ARTMMO_ROCK_MITHRIL = { x: -2 y: 13 }
   $env.ARTMMO_TREE_ASH = { x: 6 y: 1 }
   $env.ARTMMO_TREE_SPRUCE = { x: 2 y: 6 }
   $env.ARTMMO_TREE_BIRCH = { x: -1 y: 6 }
